@@ -1,0 +1,8 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+__pycache__/
+*.pyc
+.venv/
+signals.csv
+rsi_analysis.png
+complete_trading_analysis.png
+performance_summary.png

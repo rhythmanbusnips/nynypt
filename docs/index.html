@@ -1,0 +1,67 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIFTY RSI Trading Analysis GUI</title>
+<style>
+body { font-family: "DejaVu Sans", Arial, sans-serif; margin: 0; background: #f0f0f0; color: #000000; }
+main { max-width: 1100px; margin: 0 auto; padding: 10px; }
+h1 { font-size: 20px; margin: 4px 0; }
+.notice { background: #ffffff; border: 1px solid #c8c8c8; padding: 8px 10px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+button, select, input { font: inherit; }
+button { background: linear-gradient(#fdfdfd, #e6e6e6); color: #000000; border: 1px solid #adadad; border-radius: 2px; padding: 4px 12px; cursor: pointer; }
+button:hover { background: linear-gradient(#eef4fc, #d9e8f7); border-color: #7aa7d9; }
+select { padding: 3px; background: #ffffff; border: 1px solid #adadad; }
+input[type="range"] { flex: 1 1 260px; }
+canvas { width: 100%; height: auto; background: #ffffff; border: 1px solid #c8c8c8; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+.card { background: #ffffff; border: 1px solid #c8c8c8; padding: 10px 14px; }
+#signalList { max-height: 320px; overflow: auto; padding-left: 18px; }
+#signalList button { background: none; border: 0; color: #0000cc; padding: 2px 0; text-align: left; }
+#signalList button:hover { text-decoration: underline; }
+.call { color: #cc0000; }
+.put { color: #008000; }
+</style>
+</head>
+<body>
+<main>
+<h1>NIFTY RSI Trading Analysis GUI</h1>
+<p>RSI(35) with RSI SMA(35) on hourly NIFTY candles, 2019-02-11 to 2024-12-31. Overbought threshold 67, oversold threshold 33.</p>
+<p class="notice">Historical simulation only. This is not financial advice, not a live feed, and not proof of profitability. The modeled result uses assumed credit and costs, not real option premiums.</p>
+<div class="controls">
+<button id="playButton" type="button">Play</button>
+<label>Speed <select id="speedSelect"><option value="1">1x</option><option value="4">4x</option><option value="16" selected>16x</option><option value="64">64x</option></select></label>
+<label>Year <select id="yearSelect"><option value="all">All years</option></select></label>
+<input id="scrubRange" type="range" min="0" max="10174" value="10174" aria-label="Replay position">
+</div>
+<p id="statusLine">Loading replay data.</p>
+<canvas id="replayCanvas" width="1040" height="680" aria-label="NIFTY close price and RSI replay chart"></canvas>
+<div class="grid">
+<section class="card">
+<h2>Dataset and signals</h2>
+<p id="statsLine">10,175 candles. 102 signals: 68 SELL_CALL_SPREAD and 34 SELL_PUT_SPREAD. RSI range 22.84 to 84.59, last RSI 43.83.</p>
+<p>Source: nifty_hourly_data.csv supplied in this repository. Original data source is not documented in the report or repository. Five supplied rows have inconsistent OHLC values and are reported as warnings by the Python loader, not silently changed.</p>
+</section>
+<section class="card">
+<h2>Honest modeled result</h2>
+<p id="modelLine">Modeled trades 78 after the no-overlap rule, win rate 55.1 percent, modeled net minus Rs 22,348.42, expectancy minus Rs 286.52, maximum drawdown Rs 65,069.17.</p>
+<p>Assumptions: exit after 24 candles, assumed credit 0.25 percent of spot capped below a 100 point spread width, payoff capped both sides, 2 index points per trade for brokerage plus slippage, lot size 75, one modeled position at a time. Ignores implied volatility, time decay before the horizon, expiry calendars, margin, taxes, and liquidity.</p>
+<p>Forward 24-candle favorable rate 49.0 percent, mean favorable move 0.016 percent, median minus 0.072 percent.</p>
+</section>
+<section class="card">
+<h2>Signals</h2>
+<p>Select a signal to jump the replay to that candle.</p>
+<ol id="signalList"></ol>
+</section>
+</div>
+<noscript>
+<p>JavaScript is disabled, so the interactive replay cannot run. Summary: 10,175 hourly NIFTY candles from 2019-02-11 to 2024-12-31, RSI(35) range 22.84 to 84.59, last RSI 43.83, 102 signals with 68 SELL_CALL_SPREAD and 34 SELL_PUT_SPREAD. Modeled net minus Rs 22,348.42 under the stated assumptions. Historical simulation only, not financial advice and not proof of profitability.</p>
+</noscript>
+</main>
+<script src="data.js?v=2"></script>
+<script src="replay.js?v=2"></script>
+</body>
+</html>
